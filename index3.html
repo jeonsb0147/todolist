@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        height: 100vh;
+        background-image: url(img/todo_bg2.png);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      * {
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+        word-break: keep-all;
+      }
+      ul {
+        list-style: none;
+      }
+      #container {
+        background-color: #fff;
+        border: 4px solid #2548c8;
+        width: 50%;
+        height: calc(100vh - 200px);
+        padding: 50px 0px;
+        text-align: center;
+      }
+      h1 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 900;
+        /* font-style: italic; */
+        font-size: 48px;
+        letter-spacing: -2px;
+        color: #2548c8;
+      }
+      h2 {
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+      /*===== tabs =====*/
+      .tabs {
+        display: flex;
+        justify-content: center;
+        border-top: 2px solid #2548c8;
+        border-bottom: 2px solid #2548c8;
+        margin: 20px 0px;
+      }
+      .tabs li {
+        padding: 20px;
+        cursor: pointer;
+      }
+      .tabs li.on {
+        color: orange;
+        font-weight: bold;
+      }
+      /*====== task ======*/
+      .task {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 30px;
+      }
+      /*취소선*/
+      .task-done {
+        text-decoration: line-through;
+      }
+      #user {
+        width: 300px;
+        padding: 5px;
+      }
+      #add {
+        background-color: #f2ce58;
+        color: #2548c8;
+        border: 1px solid #f2ce58;
+        padding: 5px;
+        font-weight: 700;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .task button {
+        width: 60px;
+        height: 32px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+      /* 체크 버튼 */
+      .task button:first-child {
+        background-color: #2548c8;
+        color: #fff;
+        border: 1px solid #2548c8;
+      }
+
+      /* 삭제 버튼 */
+      .task button:last-child {
+        background-color: transparent;
+        color: #2548c8;
+        border: 1px solid #2548c8;
+      }
+      /* 할 일 목록 */
+      .task > div:first-child {
+        font-family: "Pretendard", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        color: #000;
+      }
+      /* 마우스 호버 */
+      .task button:hover {
+        background-color: #f2ce58;
+        color: #2548c8;
+        border: 1px solid #f2ce58;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <h1>TO-DO LIST</h1>
+      <section>
+        <h2>오늘의 작은 목표를 기록해보세요.</h2>
+        <input id="user" placeholder="할일을 추가해보세요" />
+        <button id="add">추가</button>
+      </section>
+      <section>
+        <ul class="tabs">
+          <li id="all" class="on">모두</li>
+          <li id="going">진행중</li>
+          <li id="done">끝남</li>
+        </ul>
+        <div id="taskBoard">
+          <!-- <div class="task">
+            <div>1</div>
+            <div>
+              <button>check</button>
+              <button>delete</button>
+            </div>
+          </div> -->
+        </div>
+      </section>
+    </div>
+    <script src="custom4.js"></script>
+  </body>
+</html>
+<!--
+1. html요소 가지고 오기(user, add, taskBoard)
+2. input으로 입력한 내용을 담을 수 있는 배열 (taskList)
+3. +를 클릭하면 input으로 입력한 값을 가지고 오고 입력한 내용을 taskList에 push
+4. render() 함수를 만들어서 화면에 보이게 하려고 함
+5. 입력한 내용을 taskList배열에 있음
+그러므로 forEach 문을 이용해서 하나씩 화면에 보이게 만들면 됨.
+6. delete버튼을 클릭하면 삭제를 해야함
+함수를 만들어서 filter를 이용하려고 함
+delete버튼이 여러개이므로 Date.now()를 이용해서 순번으로 활용함
+
+filter를 이용해서 새로운 배열을 만듦
+id랑 같지 않은것을 배열로 넣어서 화면에 다시 출력
+
+
+7. 배열에 들어가는 것은 순번, 내용이므로 객체형태로 만듦
+8. 버튼을 구분하기 위해서 일련번호를 Date.now()로 만듦
+(컴퓨터 입장에서는 어떤 delete를 눌렀는지 모름)
+9. 체크버튼을 클릭하면 취소선을 만들어짐
+(css에 클래스를 넣고 취소선을 만듦)
+체크버튼을 클릭하면 클래스를 추가
+10. tabs li 요소 가지고 오기
+11. li를 클릭하면 filter() 함수 만들기
+all render()로 넘어감
+going, done이면 filterList = [] 안에 push
+all이면 render()로 넘어가고
+아니면 filterList배열에 push시키고 render()로 감
+all은 taskList에 데이터가 들어가있고 all이 아닌것은 filterList에 데이터가 들어가있음
+12. render를 수정해야함
+
+
+-->
